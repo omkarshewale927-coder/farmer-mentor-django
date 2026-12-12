@@ -1,0 +1,487 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>सरकारी योजना | समर्थ शेतकरी मंच</title>
+    <meta name="description"
+        content="शेतकऱ्यांसाठी सरकारी अनुदान आणि विविध कृषी योजनांची संपूर्ण माहिती आणि अर्जाची प्रक्रिया." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="{% static 'index.css' %}">
+    <style>
+        .schemes-hero {
+            background: linear-gradient(rgba(245, 166, 35, 0.9), rgba(230, 92, 0, 0.85)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=1600') center/cover no-repeat;
+            padding: 80px 0;
+            text-align: center;
+            color: #fff;
+        }
+
+        .search-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            border: 1px solid #eee;
+        }
+
+        .search-input-wrap {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-input-wrap i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--orange);
+        }
+
+        .search-input-wrap input {
+            width: 100%;
+            padding: 14px 14px 14px 45px;
+            border: 2px solid #f0f0f0;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-input-wrap input:focus {
+            border-color: var(--orange);
+            background: #fffdfa;
+        }
+
+        .yojana-filter-btn {
+            background: var(--orange);
+            color: #fff;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .yojana-filter-btn:hover {
+            background: #cc5200;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(230, 92, 0, 0.3);
+        }
+
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 60px 0;
+        }
+
+        .yojana-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1.5px solid #eee;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .yojana-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: var(--orange);
+        }
+
+        .y-icon-wrap {
+            height: 100px;
+            background: var(--orange-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: var(--orange);
+            position: relative;
+        }
+
+        .y-icon-wrap::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: #fff;
+            clip-path: polygon(0 50%, 100% 0, 100% 100%, 0% 100%);
+        }
+
+        .y-body {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .y-body h3 {
+            font-size: 19px;
+            font-weight: 800;
+            color: #1a2a1e;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .y-body p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .eligibility-info {
+            background: #fdf6ec;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--orange);
+        }
+
+        .eligibility-info strong {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .eligibility-info span {
+            font-size: 13px;
+            color: #444;
+            font-weight: 500;
+        }
+
+        .y-footer {
+            padding: 0 25px 25px;
+        }
+
+        .apply-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--orange), #ff8c00);
+            color: #fff;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(230, 92, 0, 0.2);
+        }
+
+        .apply-btn:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 6px 20px rgba(230, 92, 0, 0.3);
+            transform: scale(1.02);
+        }
+
+        .category-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--orange);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            backdrop-filter: blur(4px);
+            z-index: 2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="topbar-strip">
+        <span><i class="fas fa-phone-alt"></i> हेल्पलाइन: 1800-123-4567</span>
+        <span><i class="fas fa-envelope"></i> support@ShetkariManch.in</span>
+        <div class="topbar-socials">
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="{% url 'Home' %}" class="nav-logo">
+                <div class="nav-logo-icon">🌾</div>
+                <div class="nav-logo-text">
+                    <span class="nav-brand">समर्थ शेतकरी मंच</span>
+                    <span class="nav-tagline">— मदतीचा हात, प्रगतीची साथ —</span>
+                </div>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="{% url 'Home' %}" class="nav-item"><i class="fas fa-home"></i> होम</a></li>
+                <li><a href="{% url 'mentors' %}" class="nav-item"><i class="fas fa-user-tie"></i> मार्गदर्शक</a></li>
+                <li><a href="{% url 'schemes' %}" class="nav-item active"><i class="fas fa-file-alt"></i> योजना</a></li>
+                <li><a href="{% url 'workers' %}" class="nav-item"><i class="fas fa-users"></i> कामगार</a></li>
+                <li><a href="{% url 'contact' %}" class="nav-item"><i class="fas fa-phone"></i> संपर्क</a></li>
+            </ul>
+
+            <div class="nav-right">
+                {% if user.is_authenticated %}
+                <div class="user-greeting">
+                    <i class="fas fa-user-circle"></i>
+                    <span>नमस्ते, {{ user.username }}</span>
+                </div>
+                <a href="{% url 'logout' %}" class="auth-btn logout-nav-btn">
+                    <i class="fas fa-sign-out-alt"></i> बाहेर पडा
+                </a>
+                {% else %}
+                <div class="not-logged-in">
+                    <a href="{% url 'login' %}" class="auth-link">लॉगिन</a>
+                    <span class="divider">|</span>
+                    <a href="{% url 'register' %}" class="auth-link">नोंदणी</a>
+                </div>
+                {% endif %}
+
+                <div class="lang-select">
+                    <span>मराठी</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="notif-btn"><i class="fas fa-bell"></i><span class="nb-dot"></span></div>
+                <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="schemes-hero">
+        <div class="section-container">
+            <h1 class="hero-title" style="font-size: 48px;">कृषी <span class="highlight"
+                    style="color: #fff; text-decoration: underline;">सरकारी योजना</span></h1>
+            <p style="font-size: 19px; opacity: 0.95; max-width: 800px; margin: 0 auto; line-height: 1.6;">केंद्र आणि
+                राज्य सरकारच्या योजनांची माहिती आता एकाच ठिकाणी. योजनेचा लाभ घ्या आणि तुमची शेती समृद्ध करा.</p>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="section-container">
+        <!-- SEARCH & FILTER -->
+        <div class="search-box">
+            <div class="search-input-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="योजनेचे नाव किंवा विषयानुसार शोधा...">
+            </div>
+            <select
+                style="padding: 14px; border: 2px solid #f0f0f0; border-radius: 14px; font-family: inherit; outline: none; min-width: 180px; cursor: pointer;">
+                <option value="">सर्व विभाग</option>
+                <option value="tractor">शेती यंत्रे/ट्रॅक्टर</option>
+                <option value="insurance">पीक विमा</option>
+                <option value="subsidy">अनुदान/सबसिडी</option>
+                <option value="water">ठिबक सिंचन</option>
+                <option value="seeds">बदलते बियाणे</option>
+            </select>
+            <button class="yojana-filter-btn">माहिती मिळवा <i class="fas fa-arrow-right"></i></button>
+        </div>
+
+        <!-- SCHEMES LIST -->
+        <div class="schemes-grid">
+
+            {% if schemes %}
+            {% for scheme in schemes %}
+            <div class="yojana-card">
+                <span class="category-tag">नॅशनल स्कीम</span>
+                <div class="y-icon-wrap">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <div class="y-body">
+                    <h3>{{ scheme.title }}</h3>
+                    <p>{{ scheme.description|truncatewords:25 }}</p>
+
+                    <div class="eligibility-info">
+                        <strong>पात्रता (Eligibility):</strong>
+                        <span>{{ scheme.eligibility|truncatewords:15 }}</span>
+                    </div>
+                </div>
+                <div class="y-footer">
+                    <a href="{{ scheme.link }}" target="_blank" class="apply-btn">अधिक माहिती आणि अर्ज पाहा <i
+                            class="fas fa-external-link-alt" style="margin-left: 8px;"></i></a>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <!-- Placeholder Static Content if no database records -->
+            <div class="yojana-card">
+                <span class="category-tag">पीक विमा</span>
+                <div class="y-icon-wrap">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="y-body">
+                    <h3>पंतप्रधान पीक विमा योजना (PMFBY)</h3>
+                    <p>नैसर्गिक आपत्तीमुळे होणाऱ्या पिकांच्या नुकसानीपासून शेतकऱ्यांना आर्थिक संरक्षण देण्यासाठी ही
+                        योजना राबवली जाते.</p>
+
+                    <div class="eligibility-info">
+                        <strong>पात्रता (Eligibility):</strong>
+                        <span>महराष्ट्रातील सर्व अल्प व अत्यल्प भूधारक शेतकरी.</span>
+                    </div>
+                </div>
+                <div class="y-footer">
+                    <a href="#" class="apply-btn">अर्ज करा <i class="fas fa-chevron-right"
+                            style="margin-left: 8px;"></i></a>
+                </div>
+            </div>
+
+            <div class="yojana-card">
+                <span class="category-tag">अनुदान</span>
+                <div class="y-icon-wrap" style="background: #e3f2fd; color: #0b7fd4;">
+                    <i class="fas fa-tractor"></i>
+                </div>
+                <div class="y-body">
+                    <h3>कृषी यांत्रिकीकरण उपअभियान</h3>
+                    <p>ट्रॅक्टर, पॉवर टिलर आणि इतर आधुनिक शेती यंत्रांच्या खरेदीवर ५०% ते ८०% पर्यंत सरकारी अनुदान
+                        मिळवा.</p>
+
+                    <div class="eligibility-info">
+                        <strong>पात्रता (Eligibility):</strong>
+                        <span>स्वतःच्या नावावर ७/१२ उतारा असलेले शेतकरी.</span>
+                    </div>
+                </div>
+                <div class="y-footer">
+                    <a href="#" class="apply-btn"
+                        style="background: linear-gradient(135deg, #0b7fd4, #00d2ff); box-shadow: 0 4px 12px rgba(11, 127, 212, 0.2);">माहिती
+                        पाहा <i class="fas fa-chevron-right" style="margin-left: 8px;"></i></a>
+                </div>
+            </div>
+
+            <div class="yojana-card">
+                <span class="category-tag">जलसंधारण</span>
+                <div class="y-icon-wrap" style="background: #e0f2f1; color: #00897b;">
+                    <i class="fas fa-tint"></i>
+                </div>
+                <div class="y-body">
+                    <h3>मागेल त्याला शेततळे योजना</h3>
+                    <p>पाणी टंचाईवर मात करण्यासाठी आणि शाश्वत शेतीसाठी शेततळे बांधण्यासाठी शासनाकडून ५०,००० रुपयांचे
+                        अनुदान.</p>
+
+                    <div class="eligibility-info">
+                        <strong>पात्रता (Eligibility):</strong>
+                        <span>किमान ०.६० हेक्टर जमीन आणि पावसाच्या पाण्यावर शेती अवलंबून असणे.</span>
+                    </div>
+                </div>
+                <div class="y-footer">
+                    <a href="#" class="apply-btn"
+                        style="background: linear-gradient(135deg, #00897b, #26a69a); box-shadow: 0 4px 12px rgba(0, 137, 123, 0.2);">अधिक
+                        जाणून घ्या <i class="fas fa-chevron-right" style="margin-left: 8px;"></i></a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- INFO STRIP -->
+        <div
+            style="background: #fff; border-radius: 20px; padding: 40px; margin-bottom: 60px; display: flex; align-items: center; gap: 30px; border: 1px solid #eee; flex-wrap: wrap;">
+            <div style="font-size: 50px; color: var(--orange); flex-shrink: 0;"><i class="fas fa-info-circle"></i></div>
+            <div style="flex: 1;">
+                <h3 style="color: #1a2a1e; margin-bottom: 10px;">कागदपत्रे तयार ठेवा!</h3>
+                <p style="color: #666; font-size: 15px;">बहुतेक योजनांसाठी ७/१२ उतारा, ८-अ उतारा, आधार कार्ड आणि बँक
+                    पासबुकची आवश्यकता असते. अर्जासाठी आमच्या मदत केंद्रावर संपर्क साधू शकता.</p>
+            </div>
+            <a href="{% url 'contact' %}" class="cta-secondary"
+                style="border-color: var(--orange); color: var(--orange); padding: 12px 25px;">मदत हवी आहे?</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="section-container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <span>🌾</span>
+                            <div>
+                                <strong>समर्थ शेतकरी मंच</strong>
+                                <small>शेतकऱ्यांचे विश्वासू व्यासपीठ</small>
+                            </div>
+                        </div>
+                        <p>महाराष्ट्रातील शेतकऱ्यांना ऑनलाईन व ऑफलाईन मार्गदर्शन, सरकारी योजना आणि कामगार सुविधा
+                            पुरवणारे व्यासपीठ.</p>
+                        <div class="footer-socials">
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-links-col">
+                        <h4>सेवा</h4>
+                        <ul>
+                            <li><a href="{% url 'mentors' %}">मार्गदर्शक शोधा</a></li>
+                            <li><a href="{% url 'schemes' %}">सरकारी योजना</a></li>
+                            <li><a href="{% url 'workers' %}">कामगार भाड्याने</a></li>
+                            <li><a href="#">हवामान अंदाज</a></li>
+                            <li><a href="#">बाजार भाव</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-col">
+                        <h4>माहिती</h4>
+                        <ul>
+                            <li><a href="#">आमच्याबद्दल</a></li>
+                            <li><a href="{% url 'contact' %}">संपर्क करा</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-contact">
+                        <h4>संपर्क</h4>
+                        <p><i class="fas fa-phone-alt"></i> 1800-123-4567 (मोफत)</p>
+                        <p><i class="fas fa-envelope"></i> support@ShetkariManch.in</p>
+                        <p><i class="fas fa-map-marker-alt"></i> पुणे, महाराष्ट्र — 411001</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="section-container" style="text-align: center;">
+                <p>© 2026 समर्थ शेतकरी मंच. सर्व हक्क राखीव.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        document.getElementById('hamburger').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('open');
+        });
+    </script>
+</body>
+
+</html>

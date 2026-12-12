@@ -1,0 +1,506 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>कृषी मार्गदर्शक | समर्थ शेतकरी मंच</title>
+    <meta name="description" content="अनुभवी कृषी तज्ञांकडून थेट सल्ला आणि मार्गदर्शन मिळवा." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="{% static 'index.css' %}">
+    <style>
+        .mentor-hero {
+            background: linear-gradient(rgba(13, 92, 40, 0.85), rgba(13, 92, 40, 0.85)), url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=1600') center/cover no-repeat;
+            padding: 80px 0;
+            text-align: center;
+            color: #fff;
+        }
+
+        .search-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-input-wrap {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-input-wrap i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #1a7a3e;
+        }
+
+        .search-input-wrap input {
+            width: 100%;
+            padding: 12px 12px 12px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-input-wrap input:focus {
+            border-color: #1a7a3e;
+        }
+
+        .mint-filter-btn {
+            background: #1a7a3e;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .mint-filter-btn:hover {
+            background: #145a27;
+            transform: translateY(-2px);
+        }
+
+        .mentors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 50px 0;
+        }
+
+        .m-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #eee;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .m-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .m-avatar-wrap {
+            height: 120px;
+            background: linear-gradient(135deg, #1a7a3e, #2ecc71);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .m-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            background: #fff;
+            margin-bottom: -50px;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .m-body {
+            padding: 60px 20px 20px;
+            text-align: center;
+        }
+
+        .m-body h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            color: #1a2a1e;
+        }
+
+        .m-body p {
+            font-size: 13px;
+            color: #7a9a80;
+            margin-bottom: 15px;
+        }
+
+        .m-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .m-tag {
+            background: #e8f8ee;
+            color: #1a7a3e;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .m-footer {
+            display: flex;
+            gap: 10px;
+            padding: 15px 20px;
+            background: #f9f9f9;
+            border-top: 1px solid #eee;
+        }
+
+        .m-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: 0.3s;
+        }
+
+        .m-btn-call {
+            background: #1a7a3e;
+            color: #fff;
+        }
+
+        .m-btn-chat {
+            background: #fff;
+            color: #1a7a3e;
+            border: 1.5px solid #1a7a3e;
+        }
+
+        .m-btn:hover {
+            filter: brightness(0.9);
+            transform: scale(1.02);
+        }
+
+        .online-dot {
+            width: 12px;
+            height: 12px;
+            background: #2ecc71;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="topbar-strip">
+        <span><i class="fas fa-phone-alt"></i> हेल्पलाइन: 1800-123-4567</span>
+        <span><i class="fas fa-envelope"></i> support@ShetkariManch.in</span>
+        <div class="topbar-socials">
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="{% url 'Home' %}" class="nav-logo">
+                <div class="nav-logo-icon">🌾</div>
+                <div class="nav-logo-text">
+                    <span class="nav-brand">समर्थ शेतकरी मंच</span>
+                    <span class="nav-tagline">— शेतकऱ्यांचा विश्वासू सोबती —</span>
+                </div>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="{% url 'Home' %}" class="nav-item"><i class="fas fa-home"></i> होम</a></li>
+                <li><a href="{% url 'mentors' %}" class="nav-item active"><i class="fas fa-user-tie"></i> मार्गदर्शक</a>
+                </li>
+                <li><a href="{% url 'schemes' %}" class="nav-item"><i class="fas fa-file-alt"></i> योजना</a></li>
+                <li><a href="{% url 'workers' %}" class="nav-item"><i class="fas fa-users"></i> कामगार</a></li>
+                <li><a href="{% url 'contact' %}" class="nav-item"><i class="fas fa-phone"></i> संपर्क</a></li>
+            </ul>
+
+            <div class="nav-right">
+                {% if user.is_authenticated %}
+                <div class="user-greeting">
+                    <i class="fas fa-user-circle"></i>
+                    <span>नमस्ते, {{ user.username }}</span>
+                </div>
+                <a href="{% url 'logout' %}" class="auth-btn logout-nav-btn">
+                    <i class="fas fa-sign-out-alt"></i> बाहेर पडा
+                </a>
+                {% else %}
+                <div class="not-logged-in">
+                    <a href="{% url 'login' %}" class="auth-link">लॉगिन</a>
+                    <span class="divider">|</span>
+                    <a href="{% url 'register' %}" class="auth-link">नोंदणी</a>
+                </div>
+                {% endif %}
+
+                <div class="lang-select">
+                    <span>मराठी</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="notif-btn"><i class="fas fa-bell"></i><span class="nb-dot"></span></div>
+                <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="mentor-hero">
+        <div class="section-container">
+            <h1 class="hero-title" style="font-size: 48px;">आमचे तज्ञ <span class="highlight">मार्गदर्शक</span></h1>
+            <p style="font-size: 18px; opacity: 0.9; max-width: 700px; margin: 0 auto;">आधुनिक शेती, नवीन तंत्रज्ञान आणि
+                सरकारी योजनांच्या मार्गदर्शनासाठी महाराष्ट्रातील सर्वोत्तम तज्ञांशी संपर्क साधा.</p>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="section-container">
+        <!-- SEARCH & FILTER -->
+        <div class="search-box">
+            <div class="search-input-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="तज्ञ, विषय किंवा जिल्ह्याचे नाव शोधा...">
+            </div>
+            <select
+                style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 12px; font-family: inherit; outline: none; min-width: 150px;">
+                <option value="">सर्व कौशल्य</option>
+                <option value="crop">पीक संरक्षण</option>
+                <option value="organic">जैविक शेती</option>
+                <option value="irrigation">ठिबक सिंचन</option>
+                <option value="scheme">योजना माहिती</option>
+            </select>
+            <button class="mint-filter-btn">शोधा <i class="fas fa-arrow-right" style="margin-left: 5px;"></i></button>
+        </div>
+
+        <!-- MENTORS LIST -->
+        <div class="mentors-grid">
+
+            <!-- Dynamic Part: can be replaced with Django loop if needed -->
+            {% if mentors %}
+            {% for mentor in mentors %}
+            <div class="m-card">
+                <div class="m-avatar-wrap">
+                    <div style="position: relative;">
+                        <img src="https://ui-avatars.com/api/?name={{ mentor.name }}&background=random&size=100"
+                            class="m-avatar" alt="{{ mentor.name }}">
+                        <div class="online-dot"></div>
+                    </div>
+                </div>
+                <div class="m-body">
+                    <h3>{{ mentor.name }}</h3>
+                    <p>📍 {{ mentor.district }}</p>
+                    <div class="m-tags">
+                        <span class="m-tag">{{ mentor.expertise }}</span>
+                        <span class="m-tag">{{ mentor.mode }}</span>
+                    </div>
+                    <div class="ei-rating" style="margin-bottom: 15px;">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span style="color: #7a9a80; font-size: 12px; margin-left: 5px;">(4.5/5)</span>
+                    </div>
+                </div>
+                <div class="m-footer">
+                    <a href="#" class="m-btn m-btn-chat"><i class="fab fa-whatsapp"></i> चॅट</a>
+                    <form method="POST" style="flex: 1;">
+                        {% csrf_token %}
+                        <input type="hidden" name="mentor_id" value="{{ mentor.id }}">
+                        <button type="submit" class="m-btn m-btn-call"
+                            style="width: 100%; border: none; cursor: pointer;">
+                            <i class="fas fa-calendar-check"></i> बुक करा
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <!-- Placeholder Static Content if no dynamic mentors are passed -->
+            <div class="m-card">
+                <div class="m-avatar-wrap">
+                    <div style="position: relative;">
+                        <img src="https://ui-avatars.com/api/?name=Dr+Suresh+Desai&background=16a34a&color=fff&size=100"
+                            class="m-avatar" alt="Expert">
+                        <div class="online-dot"></div>
+                    </div>
+                </div>
+                <div class="m-body">
+                    <h3>डॉ. सुरेश देसाई</h3>
+                    <p>📍 पुणे जिल्हा</p>
+                    <div class="m-tags">
+                        <span class="m-tag">पीक संरक्षण तज्ञ</span>
+                        <span class="m-tag">ऑनलाईन मार्गदर्शक</span>
+                    </div>
+                    <div class="ei-rating" style="margin-bottom: 15px;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span style="color: #7a9a80; font-size: 12px; margin-left: 5px;">(5.0/5)</span>
+                    </div>
+                </div>
+                <div class="m-footer">
+                    <a href="#" class="m-btn m-btn-chat"><i class="fab fa-whatsapp"></i> चॅट</a>
+                    <a href="#" class="m-btn m-btn-call"><i class="fas fa-phone-alt"></i> कॉल</a>
+                </div>
+            </div>
+
+            <div class="m-card">
+                <div class="m-avatar-wrap">
+                    <div style="position: relative;">
+                        <img src="https://ui-avatars.com/api/?name=Anita+More&background=7c3aed&color=fff&size=100"
+                            class="m-avatar" alt="Expert">
+                        <div class="online-dot"></div>
+                    </div>
+                </div>
+                <div class="m-body">
+                    <h3>श्रीमती अनिता मोरे</h3>
+                    <p>📍 नाशिक जिल्हा</p>
+                    <div class="m-tags">
+                        <span class="m-tag">फळबाग तज्ञ</span>
+                        <span class="m-tag">ऑफलाईन भेट</span>
+                    </div>
+                    <div class="ei-rating" style="margin-bottom: 15px;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="far fa-star"></i>
+                        <span style="color: #7a9a80; font-size: 12px; margin-left: 5px;">(4.0/5)</span>
+                    </div>
+                </div>
+                <div class="m-footer">
+                    <a href="#" class="m-btn m-btn-chat"><i class="fab fa-whatsapp"></i> चॅट</a>
+                    <a href="#" class="m-btn m-btn-call"><i class="fas fa-phone-alt"></i> कॉल</a>
+                </div>
+            </div>
+
+            <div class="m-card">
+                <div class="m-avatar-wrap" style="background: linear-gradient(135deg, #0ea5e9, #38bdf8);">
+                    <div style="position: relative;">
+                        <img src="https://ui-avatars.com/api/?name=Sambhaji+Raje&background=0ea5e9&color=fff&size=100"
+                            class="m-avatar" alt="Expert">
+                        <div class="online-dot" style="background: #94a3b8;"></div>
+                    </div>
+                </div>
+                <div class="m-body">
+                    <h3>श्री. संभाजी राजे</h3>
+                    <p>📍 कोल्हापूर जिल्हा</p>
+                    <div class="m-tags">
+                        <span class="m-tag">जैविक शेती</span>
+                        <span class="m-tag">शेती यंत्रे</span>
+                    </div>
+                    <div class="ei-rating" style="margin-bottom: 15px;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        <span style="color: #7a9a80; font-size: 12px; margin-left: 5px;">(4.8/5)</span>
+                    </div>
+                </div>
+                <div class="m-footer">
+                    <a href="#" class="m-btn m-btn-chat"><i class="fab fa-whatsapp"></i> चॅट</a>
+                    <a href="#" class="m-btn m-btn-call"><i class="fas fa-phone-alt"></i> कॉल</a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- BECOME A MENTOR CTA -->
+        <section
+            style="background: #e8f8ee; border-radius: 20px; padding: 40px; margin-bottom: 50px; text-align: center; border: 2px dashed #1a7a3e;">
+            <h2 style="color: #1a7a3e; margin-bottom: 15px;">तुम्ही कृषी तज्ञ आहात का?</h2>
+            <p style="color: #4a6550; margin-bottom: 25px;">आमच्या व्यासपीठावर तज्ञ मार्गदर्शक म्हणून सहभागी व्हा आणि
+                हजारो शेतकऱ्यांना मदत करा.</p>
+            <a href="#" class="cta-primary" style="padding: 15px 35px;">येथे नोंदणी करा <i class="fas fa-user-plus"
+                    style="margin-left: 10px;"></i></a>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="section-container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <span>🌾</span>
+                            <div>
+                                <strong>समर्थ शेतकरी मंच</strong>
+                                <small>शेतकऱ्यांचे विश्वासू व्यासपीठ</small>
+                            </div>
+                        </div>
+                        <p>महाराष्ट्रातील शेतकऱ्यांना ऑनलाईन व ऑफलाईन मार्गदर्शन, सरकारी योजना आणि कामगार सुविधा
+                            पुरवणारे व्यासपीठ.</p>
+                        <div class="footer-socials">
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-links-col">
+                        <h4>सेवा</h4>
+                        <ul>
+                            <li><a href="{% url 'mentors' %}">मार्गदर्शक शोधा</a></li>
+                            <li><a href="{% url 'schemes' %}">सरकारी योजना</a></li>
+                            <li><a href="{% url 'workers' %}">कामगार भाड्याने</a></li>
+                            <li><a href="#">हवामान अंदाज</a></li>
+                            <li><a href="#">बाजार भाव</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-col">
+                        <h4>माहिती</h4>
+                        <ul>
+                            <li><a href="#">आमच्याबद्दल</a></li>
+                            <li><a href="#">ब्लॉग</a></li>
+                            <li><a href="#">गोपनीयता धोरण</a></li>
+                            <li><a href="#">संपर्क करा</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-contact">
+                        <h4>संपर्क</h4>
+                        <p><i class="fas fa-phone-alt"></i> 1800-123-4567 (मोफत)</p>
+                        <p><i class="fas fa-envelope"></i> support@ShetkariManch.in</p>
+                        <p><i class="fas fa-map-marker-alt"></i> पुणे, महाराष्ट्र — 411001</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="section-container">
+                <p>© 2026 समर्थ शेतकरी मंच. सर्व हक्क राखीव.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        document.getElementById('hamburger').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('open');
+        });
+    </script>
+</body>
+
+</html>

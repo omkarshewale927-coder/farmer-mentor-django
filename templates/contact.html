@@ -1,0 +1,402 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>संपर्क करा | समर्थ शेतकरी मंच</title>
+    <meta name="description"
+        content="आमच्याशी संपर्क साधा. आम्ही तुमच्या समस्यांचे निवारण करण्यासाठी नेहमी तत्पर आहोत." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="{% static 'index.css' %}">
+    <style>
+        .contact-hero {
+            background: linear-gradient(rgba(26, 122, 62, 0.9), rgba(26, 122, 62, 0.9)), url('https://images.unsplash.com/photo-1595053826286-2e59efd9ff18?auto=format&fit=crop&q=80&w=1600') center/cover no-repeat;
+            padding: 80px 0;
+            text-align: center;
+            color: #fff;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            margin-top: -60px;
+            padding-bottom: 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .contact-info-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid #eee;
+        }
+
+        .contact-info-card h2 {
+            font-size: 24px;
+            color: var(--green);
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--green-pale);
+            color: var(--green);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .info-text h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #1a2a1e;
+        }
+
+        .info-text p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .contact-form-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid #eee;
+        }
+
+        .contact-form-card h2 {
+            font-size: 24px;
+            color: var(--green);
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #4a6550;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 14px;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--green);
+            background: #fdfdfd;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .submit-btn {
+            background: var(--green);
+            color: #fff;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .submit-btn:hover {
+            background: #145a27;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(13, 92, 40, 0.2);
+        }
+
+        .map-section {
+            border-radius: 24px;
+            overflow: hidden;
+            height: 400px;
+            margin-bottom: 60px;
+            border: 1px solid #eee;
+        }
+
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="topbar-strip">
+        <span><i class="fas fa-phone-alt"></i> हेल्पलाइन: 1800-123-4567</span>
+        <span><i class="fas fa-envelope"></i> support@ShetkariManch.in</span>
+        <div class="topbar-socials">
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="{% url 'Home' %}" class="nav-logo">
+                <div class="nav-logo-icon">🌾</div>
+                <div class="nav-logo-text">
+                    <span class="nav-brand">समर्थ शेतकरी मंच</span>
+                    <span class="nav-tagline">— आम्ही तुमच्या सोबत आहोत —</span>
+                </div>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="{% url 'Home' %}" class="nav-item"><i class="fas fa-home"></i> होम</a></li>
+                <li><a href="{% url 'mentors' %}" class="nav-item"><i class="fas fa-user-tie"></i> मार्गदर्शक</a></li>
+                <li><a href="{% url 'schemes' %}" class="nav-item"><i class="fas fa-file-alt"></i> योजना</a></li>
+                <li><a href="{% url 'workers' %}" class="nav-item"><i class="fas fa-users"></i> कामगार</a></li>
+                <li><a href="{% url 'contact' %}" class="nav-item active"><i class="fas fa-phone"></i> संपर्क</a></li>
+            </ul>
+
+            <div class="nav-right">
+                {% if user.is_authenticated %}
+                <div class="user-greeting">
+                    <i class="fas fa-user-circle"></i>
+                    <span>नमस्ते, {{ user.username }}</span>
+                </div>
+                <a href="{% url 'logout' %}" class="auth-btn logout-nav-btn">
+                    <i class="fas fa-sign-out-alt"></i> बाहेर पडा
+                </a>
+                {% else %}
+                <div class="not-logged-in">
+                    <a href="{% url 'login' %}" class="auth-link">लॉगिन</a>
+                    <span class="divider">|</span>
+                    <a href="{% url 'register' %}" class="auth-link">नोंदणी</a>
+                </div>
+                {% endif %}
+
+                <div class="lang-select">
+                    <span>मराठी</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="notif-btn"><i class="fas fa-bell"></i><span class="nb-dot"></span></div>
+                <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="contact-hero">
+        <div class="section-container">
+            <h1 class="hero-title" style="font-size: 48px;"><span class="highlight"
+                    style="color: #fff; text-decoration: underline;">आमच्याशी संपर्क साधा</span></h1>
+            <p style="font-size: 19px; opacity: 0.95; max-width: 800px; margin: 0 auto; line-height: 1.6;">तुमच्या शंका,
+                सूचना किंवा मदतीसाठी आम्हाला संदेश पाठवा. आमची टीम तुम्हाला लवकरच प्रतिसाद देईल.</p>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="section-container">
+        <div class="contact-container">
+
+            <!-- LEFT: CONTACT INFO -->
+            <div class="contact-info-card">
+                <h2>संपर्क माहिती</h2>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="info-text">
+                        <h4>आमचा पत्ता</h4>
+                        <p>मुख्य कार्यालय, कृषी भवन, शिवाजी नगर,<br>पुणे, महाराष्ट्र — ४११००१</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                    <div class="info-text">
+                        <h4>फोन करा</h4>
+                        <p>हेल्पलाईन: १८००-१२३-४५६७ (टोल फ्री)<br>कार्यालय: ०२०-९८७६५४३२</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="info-text">
+                        <h4>ईमेल करा</h4>
+                        <p>support@ShetkariManch.in<br>info@ShetkariManch.in</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-clock"></i></div>
+                    <div class="info-text">
+                        <h4>कामकाजाची वेळ</h4>
+                        <p>सोमवार - शनिवार: सकाळी ९ ते संध्याकाळी ६ पर्यंत<br>रविवार: सुट्टी</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 30px;">
+                    <h4 style="margin-bottom: 15px; color: #1a2a1e;">सोशल मीडियावर फॉलो करा</h4>
+                    <div class="footer-socials">
+                        <a href="#" style="background: var(--green-pale); color: var(--green);"><i
+                                class="fab fa-whatsapp"></i></a>
+                        <a href="#" style="background: var(--green-pale); color: var(--green);"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="background: var(--green-pale); color: var(--green);"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="#" style="background: var(--green-pale); color: var(--green);"><i
+                                class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: CONTACT FORM -->
+            <div class="contact-form-card">
+                <h2>संदेश पाठवा</h2>
+                <form action="#" method="POST">
+                    {% csrf_token %}
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">संपूर्ण नाव</label>
+                            <input type="text" id="name" name="name" placeholder="तुमचे नाव लिहा..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">मोबाईल नंबर</label>
+                            <input type="tel" id="phone" name="phone" placeholder="१० अंकी नंबर..." required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="subject">विषय</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">निवडा...</option>
+                                <option value="mentor">मार्गदर्शक मदत</option>
+                                <option value="scheme">योजना माहिती</option>
+                                <option value="worker">कामगार तक्रार/मदत</option>
+                                <option value="other">इतर</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="message">तुमचा संदेश</label>
+                            <textarea id="message" name="message" rows="5"
+                                placeholder="तुमची शंका किंवा संदेश येथे लिहा..." required></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">संदेश पाठवा <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <!-- GOOGLE MAP PLACEHOLDER -->
+        <div class="map-section">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d121059.0344739699!2d73.7898032!3d18.5204303!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bf2e6741031b%3A0x82821705913bb35c!2sPune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1709400000000!5m2!1sen!2sin"
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="section-container">
+                <div class="footer-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <span>🌾</span>
+                            <div>
+                                <strong>समर्थ शेतकरी मंच</strong>
+                            </div>
+                        </div>
+                        <p>महाराष्ट्रातील शेतकऱ्यांना ऑनलाईन व ऑफलाईन मार्गदर्शन आणि सुविधा पुरवणारे व्यासपीठ.</p>
+                    </div>
+                    <div class="footer-links-col">
+                        <h4>सेवा</h4>
+                        <ul>
+                            <li><a href="{% url 'mentors' %}">मार्गदर्शक शोधा</a></li>
+                            <li><a href="{% url 'schemes' %}">सरकारी योजना</a></li>
+                            <li><a href="{% url 'workers' %}">कामगार भाड्याने</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-contact">
+                        <h4>संपर्क</h4>
+                        <p><i class="fas fa-phone-alt"></i> १८००-१२३-४५६७</p>
+                        <p><i class="fas fa-envelope"></i> support@ShetkariManch.in</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="section-container" style="text-align: center;">
+                <p>© 2026 समर्थ शेतकरी मंच. सर्व हक्क राखीव.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        document.getElementById('hamburger').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('open');
+        });
+    </script>
+</body>
+
+</html>

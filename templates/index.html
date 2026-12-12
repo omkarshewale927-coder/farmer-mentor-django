@@ -1,0 +1,683 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}समर्थ शेतकरी मंच | Samarth Shetkari Manch{% endblock title %}</title>
+    <meta name="description"
+        content="तुमचा शेतकरी मित्र — ऑनलाईन व ऑफलाईन मार्गदर्शन, पीक सल्ला, सरकारी योजना, कामगार उपलब्धता." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="{% static 'index.css' %}">
+</head>
+
+<body>
+
+    <!-- ══════════════════════════════════════
+     TOP BAR
+══════════════════════════════════════ -->
+    <div class="topbar-strip">
+        <span><i class="fas fa-phone-alt"></i> हेल्पलाइन: 1800-123-4567</span>
+        <span><i class="fas fa-envelope"></i> support@ShetkariManch.in</span>
+        <div class="topbar-socials">
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <a href="#" class="nav-logo">
+                <div class="nav-logo-icon">🌾</div>
+                <div class="nav-logo-text">
+                    <span class="nav-brand">समर्थ शेतकरी मंच</span>
+                    <span class="nav-tagline">— लुमचा विठ्यारु रोती सावी —</span>
+                </div>
+            </a>
+
+            <!-- Links -->
+            <ul class="nav-links" id="navLinks">
+                <li><a href="{% url 'Home' %}" class="nav-item"><i class="fas fa-home"></i> होम</a></li>
+                <li><a href="{% url 'mentors' %}" class="nav-item"><i class="fas fa-user-tie"></i> मार्गदर्शक</a></li>
+                <li><a href="{% url 'schemes' %}" class="nav-item"><i class="fas fa-file-alt"></i> योजना</a></li>
+                <li><a href="{% url 'workers' %}" class="nav-item"><i class="fas fa-users"></i> कामगार</a></li>
+                <li><a href="{% url 'contact' %}" class="nav-item"><i class="fas fa-phone"></i> संपर्क</a></li>
+                <li> <a href="/admin/"class="nav-item">Admin Panel</a></li>
+            </ul>
+
+            <!-- Right area -->
+            <div class="nav-right">
+                {% if user.is_authenticated %}
+                <div class="user-greeting">
+                    <i class="fas fa-user-circle"></i>
+                    <span>नमस्ते, {{ user.username }}</span>
+                </div>
+                <a href="{% url 'logout' %}" class="auth-btn logout-nav-btn">
+                    <i class="fas fa-sign-out-alt"></i> बाहेर पडा
+                </a>
+                {% else %}
+                <div class="not-logged-in">
+                    <a href="{% url 'login' %}" class="auth-link">लॉगिन</a>
+                    <span class="divider">|</span>
+                    <a href="{% url 'register' %}" class="auth-link">नोंदणी</a>
+                </div>
+                <a href="{% url 'login' %}" class="auth-btn login-nav-btn">लॉगिन करा</a>
+                {% endif %}
+
+                <div class="lang-select">
+                    <span>मराठी</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="notif-btn"><i class="fas fa-bell"></i><span class="nb-dot"></span></div>
+                <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ══════════════════════════════════════
+     HERO SECTION
+══════════════════════════════════════ -->
+    <section class="hero" id="hero">
+        <!-- Background imagery layers -->
+        <div class="hero-bg">
+            <div class="hero-bg-gradient"></div>
+            <div class="hero-landscape">
+                <div class="sun"></div>
+                <div class="field-layer field-1"></div>
+                <div class="field-layer field-2"></div>
+                <div class="trees"></div>
+            </div>
+        </div>
+
+        <div class="hero-container">
+            <!-- Hero Text -->
+            <div class="hero-content">
+                <div class="hero-badge"><span>🌱 शेतकऱ्यांचे विश्वासू व्यासपीठ</span></div>
+                <h1 class="hero-title">
+                    तुमचा <span class="highlight">शेतकरी मित्र</span>
+                    <br />ऑनलाईन & ऑफलाईन मार्गदर्शन
+                </h1>
+                <div class="hero-chips">
+                    <span>🌾 पीक मल्ला</span>
+                    <span>📋 योजना माहिती</span>
+                    <span>👷 कामगार उपलब्ध</span>
+                </div>
+                <div class="hero-ctas">
+                    <a href="#" class="cta-primary"><i class="fas fa-comments"></i> तज्ञांशी सल्ला घ्या</a>
+                    <a href="#" class="cta-secondary"><i class="fas fa-user-plus"></i> नोंदणी करा — मोफत</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hstat"><strong>50,000+</strong><span>शेतकरी</span></div>
+                    <div class="hstat-divider"></div>
+                    <div class="hstat"><strong>200+</strong><span>तज्ञ मार्गदर्शक</span></div>
+                    <div class="hstat-divider"></div>
+                    <div class="hstat"><strong>35+</strong><span>सरकारी योजना</span></div>
+                </div>
+            </div>
+
+            <!-- Farmer Illustration -->
+            <div class="hero-illustration">
+                <div class="farmer-figure">
+                    <div class="farmer-img-wrap">
+                        <div class="phone-card">
+                            <div class="phone-screen">
+                                <div class="video-call">
+                                    <div class="vc-top">
+                                        <div class="vc-avatar expert">
+                                            <i class="fas fa-user-tie"></i>
+                                        </div>
+                                        <div class="vc-info"><span>डॉ. सुरेश देसाई</span><small>● Live</small></div>
+                                        <div class="vc-controls">
+                                            <button class="vc-btn green"><i class="fas fa-microphone"></i></button>
+                                            <button class="vc-btn red"><i class="fas fa-phone-slash"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="vc-main">
+                                        <div class="vc-avatar farmer-vc"><i class="fas fa-user"></i></div>
+                                        <div class="call-label">व्हिडिओ सल्ला चालू आहे</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="floating-badge badge1">🌤️ हवामान अंदाज</div>
+                        <div class="floating-badge badge2">📈 बाजार भाव ↑</div>
+                        <div class="floating-badge badge3">✅ PM-KISAN जमा</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login Panel -->
+            {% load static %}
+
+            {% if not user.is_authenticated %}
+
+            <div class="login-panel">
+                <div class="lp-header">
+                    <i class="fas fa-tractor"></i>
+                    <span>शेतकरी लॉगिन</span>
+                </div>
+
+                <div class="lp-body">
+
+                    <!-- Show Error Messages -->
+                    {% if messages %}
+                    {% for message in messages %}
+                    <p style="color:red; font-size:14px;">{{ message }}</p>
+                    {% endfor %}
+                    {% endif %}
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="lp-field">
+                            <i class="fas fa-mobile-alt"></i>
+                            <input type="tel" name="username" placeholder="मोबाईल नंबर" maxlength="10" required />
+                        </div>
+
+                        <div class="lp-field">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" name="password" id="password" placeholder="पासवर्ड" required />
+                            <button type="button" class="eye-btn" onclick="togglePassword()">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+
+                        <button type="submit" class="lp-login-btn">
+                            Login <i class="fas fa-arrow-right"></i>
+                        </button>
+
+                    </form>
+
+                    <a href="{% url 'register' %}" class="lp-register">
+                        नवीन नोंदणी करा →
+                    </a>
+
+                </div>
+            </div>
+
+            {% else %}
+
+            <div class="login-panel">
+                <div class="lp-header">
+                    <i class="fas fa-user"></i>
+                    <span>स्वागत आहे, {{ user.username }}</span>
+                </div>
+
+                <div class="lp-body">
+                    <a href="{% url 'Home' %}" class="lp-login-btn">
+                        Dashboard →
+                    </a>
+
+                    <a href="{% url 'login' %}" class="lp-register">
+                        लॉगिन करा →
+                    </a>
+
+                    <a href="{% url 'register' %}" class="lp-register">
+                        नवीन नोंदणी करा →
+                    </a>
+                </div>
+            </div>
+
+            {% endif %}
+            <!-- Weather Widget -->
+            <div class="weather-widget">
+                <div class="ww-header"><i class="fas fa-map-marker-alt"></i> हवामान अंदाज — पुणे</div>
+                <div class="ww-main">
+                    <div class="ww-icon">☀️</div>
+                    <div class="ww-temp">32°C</div>
+                    <div class="ww-desc">Sunny</div>
+                </div>
+                <div class="ww-forecast">
+                    <div class="wf-day"><span>उद्या</span><span>🌤️</span><span>29°</span></div>
+                    <div class="wf-day"><span>शनि</span><span>🌧️</span><span>25°</span></div>
+                    <div class="wf-day"><span>रवि</span><span>⛅</span><span>28°</span></div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     MAIN SERVICES
+══════════════════════════════════════ -->
+    <section class="services-section" id="services">
+        <div class="section-container">
+
+            <div class="section-title-wrap">
+                <div class="section-divider">
+                    <span class="sd-line"></span>
+                    <span>🌾</span>
+                    <span class="sd-line"></span>
+                </div>
+                <h2 class="section-title">मुख्य सेवा</h2>
+            </div>
+
+            <div class="services-grid">
+
+                <!-- Card 1 - Mentors -->
+                <div class="service-card sc-green">
+                    <div class="sc-badge sc-new">Online / Offline</div>
+
+                    <div class="sc-icon-wrap">
+                        <div class="sc-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                    </div>
+
+                    <h3>मार्गदर्शक</h3>
+                    <p>अनुभवी कृषी तज्ञांकडून थेट सल्ला घ्या</p>
+
+                    <a href="{% url 'mentors' %}" class="sc-btn sc-btn-outline">
+                        <i class="fas fa-phone-alt"></i> संपर्क करा
+                    </a>
+
+                    <div class="sc-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+
+
+                <!-- Card 2 - Schemes -->
+                <div class="service-card sc-yellow">
+                    <div class="sc-badge sc-count">
+                        {{ Schemes }}
+                    </div>
+
+                    <div class="sc-icon-wrap">
+                        <div class="sc-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                    </div>
+
+                    <h3>शेती योजना</h3>
+                    <p>सरकारी अनुदान व योजनांसाठी अर्ज करा</p>
+
+                    <a href="{% url 'schemes' %}" class="sc-btn sc-btn-yellow">
+                        <i class="fas fa-file-signature"></i> अर्ज करा
+                    </a>
+
+                    <div class="sc-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+
+
+                <!-- Card 3 - Workers -->
+                <div class="service-card sc-blue">
+                    <div class="sc-badge sc-urgent">
+                        त्वरित उपलब्ध
+                    </div>
+
+                    <div class="sc-icon-wrap">
+                        <div class="sc-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+
+                    <h3>कामगार भाड्याने</h3>
+                    <p>हंगामी व कायमस्वरूपी शेतमजूर शोधा</p>
+
+                    <a href="{% url 'workers' %}" class="sc-btn sc-btn-blue">
+                        <i class="fas fa-search"></i> शोधा
+                    </a>
+
+                    <div class="sc-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+
+
+                <!-- Card 4 - Weather -->
+                <div class="service-card sc-orange">
+
+                    <div class="sc-icon-wrap">
+                        <div class="sc-icon">
+                            <i class="fas fa-cloud-sun"></i>
+                        </div>
+                    </div>
+
+                    <h3>हवामान व टिप्स</h3>
+                    <p>स्थानिक हवामान अंदाज व पीक सल्ला</p>
+
+                    <a href="#" class="sc-btn sc-btn-orange">
+                        <i class="fas fa-eye"></i> वाचा
+                    </a>
+
+                    <div class="sc-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- ══════════════════════════════════════
+     THREE-COLUMN CONTENT
+══════════════════════════════════════ -->
+    <section class="content-section" id="content">
+        <div class="section-container">
+            <div class="content-grid">
+
+                <!-- Col 1: Popular Experts -->
+                <div class="content-col">
+                    <div class="col-header">
+                        <h3>🏆 लोकप्रिय मार्गदर्शक</h3>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    <div class="expert-list">
+                        <div class="expert-item">
+                            <img src="https://ui-avatars.com/api/?name=Dr+Manjav+Patil&background=16a34a&color=fff&size=50"
+                                alt="Dr. Manjav Patil" />
+                            <div class="ei-info">
+                                <strong>Dr. मंजव पाटील</strong>
+                                <span>पोक तज्ञ</span>
+                                <div class="ei-rating"><i class="fas fa-star"></i> 4.9</div>
+                            </div>
+                            <span class="online-status online">● Online</span>
+                        </div>
+                        <div class="expert-item">
+                            <img src="https://ui-avatars.com/api/?name=Shedha+Delpun&background=0ea5e9&color=fff&size=50"
+                                alt="Shedha Delpun" />
+                            <div class="ei-info">
+                                <strong>शो. सेढा डेलपून</strong>
+                                <span>जैविक शेती</span>
+                                <div class="ei-rating"><i class="fas fa-star"></i> 4.8</div>
+                            </div>
+                            <span class="online-status online">● Online</span>
+                        </div>
+                        <div class="expert-item">
+                            <img src="https://ui-avatars.com/api/?name=Sam+Shinde&background=d97706&color=fff&size=50"
+                                alt="Sam Shinde" />
+                            <div class="ei-info">
+                                <strong>श्री. सैम शिंदे</strong>
+                                <span>शातारा</span>
+                                <div class="ei-rating"><i class="fas fa-star"></i> 4.6</div>
+                            </div>
+                            <span class="online-status offline">● Offline</span>
+                        </div>
+                        <div class="expert-item">
+                            <img src="https://ui-avatars.com/api/?name=Anita+More&background=7c3aed&color=fff&size=50"
+                                alt="Anita More" />
+                            <div class="ei-info">
+                                <strong>श्रीमती. अनिता मोरे</strong>
+                                <span>फळबाग तज्ञ</span>
+                                <div class="ei-rating"><i class="fas fa-star"></i> 4.7</div>
+                            </div>
+                            <span class="online-status online">● Online</span>
+                        </div>
+                    </div>
+                    <div class="col-cta-wrap">
+    <a href="{% url 'mentors' %}" class="col-cta green-cta">
+        <i class="fas fa-phone-alt"></i> सर्व तज्ञ पाहा
+    </a>
+    
+    <a href="{% url 'mentors' %}" class="col-cta chat-cta">
+        <i class="fas fa-comment-dots"></i> चॅट करा
+    </a>
+</div>
+                </div>
+
+                <!-- Col 2: Scheme Updates -->
+                <div class="content-col">
+                    <div class="col-header">
+    <h3>📋 योजना अपडेट</h3>
+    <a href="{% url 'schemes' %}" class="view-all">सर्व पाहा</a>
+</div>
+                    <div class="scheme-updates">
+                        <div class="su-item">
+                            <div class="su-icon su-tractor"><i class="fas fa-tractor"></i></div>
+                            <div class="su-info">
+                                <strong>कृषि यंत्र अनुदान</strong>
+                                <span>50% पर्यंत सबसिडी</span>
+                            </div>
+                            <a href="#" class="su-btn green">अर्ज करा</a>
+                        </div>
+                        <div class="su-item">
+                            <div class="su-icon su-coin"><i class="fas fa-coins"></i></div>
+                            <div class="su-info">
+                                <strong>पीक विमा योजना</strong>
+                                <span>त्वरित भरपाई</span>
+                            </div>
+                            <a href="#" class="su-btn blue">माहिती</a>
+                        </div>
+                        <div class="su-item">
+                            <div class="su-icon su-seed"><i class="fas fa-seedling"></i></div>
+                            <div class="su-info">
+                                <strong>बीज सवलत भोजना</strong>
+                                <span>मोफत बियाणे वितरण</span>
+                            </div>
+                            <a href="#" class="su-btn orange">वाचा</a>
+                        </div>
+                        <div class="su-item">
+                            <div class="su-icon su-water"><i class="fas fa-tint"></i></div>
+                            <div class="su-info">
+                                <strong>ठिबक सिंचन अनुदान</strong>
+                                <span>55% सरकारी अनुदान</span>
+                            </div>
+                            <a href="#" class="su-btn green">अर्ज करा</a>
+                        </div>
+                        <div class="su-item">
+                            <div class="su-icon su-rupee"><i class="fas fa-rupee-sign"></i></div>
+                            <div class="su-info">
+                                <strong>PM-KISAN योजना</strong>
+                                <span>₹6,000 वार्षिक लाभ</span>
+                            </div>
+                            <a href="#" class="su-btn blue">स्थिती</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Col 3: Workers Available -->
+                <div class="content-col">
+                    <div class="col-header">
+                        <h3>👷 कामगार उपलब्ध</h3>
+                        <a href="#" class="view-all">सर्व पाहा</a>
+                    </div>
+                    <div class="worker-list">
+                        <div class="worker-item">
+                            <img src="https://ui-avatars.com/api/?name=Vima+Narayan&background=16a34a&color=fff&size=50"
+                                alt="Vima Narayan" />
+                            <div class="wi-info">
+                                <strong>विमा नारायण</strong>
+                                <div class="wi-loc"><i class="fas fa-map-marker-alt"></i> शेती कामगार</div>
+                                <div class="wi-rate">₹500/दिवस</div>
+                            </div>
+                            <button class="hire-btn"><i class="fas fa-phone-alt"></i></button>
+                        </div>
+                        <div class="worker-item">
+                            <img src="https://ui-avatars.com/api/?name=Sunita+Kanpke&background=f97316&color=fff&size=50"
+                                alt="Sunita Kanpke" />
+                            <div class="wi-info">
+                                <strong>सुनिता कांपके</strong>
+                                <div class="wi-loc"><i class="fas fa-map-marker-alt"></i> शेप नावणी तज्ञ</div>
+                                <div class="wi-rate">₹600/दिवस</div>
+                            </div>
+                            <button class="hire-btn"><i class="fas fa-phone-alt"></i></button>
+                        </div>
+                        <div class="worker-item">
+                            <img src="https://ui-avatars.com/api/?name=Ramji+Bhosle&background=0ea5e9&color=fff&size=50"
+                                alt="Ramji Bhosle" />
+                            <div class="wi-info">
+                                <strong>रामजी भोसले</strong>
+                                <div class="wi-loc"><i class="fas fa-map-marker-alt"></i> ट्रॅक्टर चालक</div>
+                                <div class="wi-rate">₹800/दिवस</div>
+                            </div>
+                            <button class="hire-btn"><i class="fas fa-phone-alt"></i></button>
+                        </div>
+                        <div class="worker-item">
+                            <img src="https://ui-avatars.com/api/?name=Kavita+Jadhav&background=7c3aed&color=fff&size=50"
+                                alt="Kavita Jadhav" />
+                            <div class="wi-info">
+                                <strong>कविता जाधव</strong>
+                                <div class="wi-loc"><i class="fas fa-map-marker-alt"></i> काढणी कामगार</div>
+                                <div class="wi-rate">₹450/दिवस</div>
+                            </div>
+                            <button class="hire-btn"><i class="fas fa-phone-alt"></i></button>
+                        </div>
+                    </div>
+<a href="{% url 'workers' %}" class="col-cta green-cta mt">
+    <i class="fas fa-users"></i> अधिक कामगार पाहा
+</a>
+</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     TESTIMONIALS STRIP
+══════════════════════════════════════ -->
+    <section class="testimonial-strip">
+        <div class="section-container">
+            <h2 class="section-title">शेतकऱ्यांचे अनुभव</h2>
+            <div class="testimonials-grid">
+                <div class="testi-card">
+                    <div class="testi-stars">★★★★★</div>
+                    <p>"या मंचामुळे मला योग्य वेळी पीक विमा मिळाला. PM-KISAN प्रक्रिया सोपी झाली."</p>
+                    <div class="testi-author">
+                        <img src="https://ui-avatars.com/api/?name=Sukhdev+Mane&background=16a34a&color=fff&size=40"
+                            alt="Sukhdev Mane" />
+                        <div><strong>सुखदेव माने</strong><span>सातारा जिल्हा</span></div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-stars">★★★★★</div>
+                    <p>"तज्ञांनी व्हिडिओ कॉलद्वारे कांद्याच्या रोगावर उपाय सांगितला. खूप उपयुक्त!"</p>
+                    <div class="testi-author">
+                        <img src="https://ui-avatars.com/api/?name=Lata+Patil&background=0ea5e9&color=fff&size=40"
+                            alt="Lata Patil" />
+                        <div><strong>लता पाटील</strong><span>नाशिक जिल्हा</span></div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-stars">★★★★☆</div>
+                    <p>"कामगार शोधणे आता खूप सोपे झाले आहे. हंगामात वेळेवर मजूर मिळाले."</p>
+                    <div class="testi-author">
+                        <img src="https://ui-avatars.com/api/?name=Vinod+Kulkarni&background=d97706&color=fff&size=40"
+                            alt="Vinod Kulkarni" />
+                        <div><strong>विनोद कुलकर्णी</strong><span>पुणे जिल्हा</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+    <footer class="footer">
+    <div class="footer-top">
+        <div class="section-container">
+            <div class="footer-grid">
+
+                <!-- Brand Section -->
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span>🌾</span>
+                        <div>
+                            <strong>समर्थ शेतकरी मंच</strong>
+                            <small>शेतकऱ्यांचे विश्वासू व्यासपीठ</small>
+                        </div>
+                    </div>
+                    <p>
+                        महाराष्ट्रातील शेतकऱ्यांना ऑनलाईन व ऑफलाईन मार्गदर्शन,
+                        सरकारी योजना आणि कामगार सुविधा पुरवणारे व्यासपीठ.
+                    </p>
+
+                    <div class="footer-socials">
+                        <a href="https://wa.me/911234567890" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Services -->
+                <div class="footer-links-col">
+                    <h4>सेवा</h4>
+                    <ul>
+                        <li><a href="{% url 'mentors' %}">मार्गदर्शक शोधा</a></li>
+                        <li><a href="{% url 'schemes' %}">सरकारी योजना</a></li>
+                        <li><a href="{% url 'workers' %}">कामगार भाड्याने</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Section -->
+                <div class="footer-links-col">
+                    <h4>माहिती</h4>
+                    <ul>
+                        <li><a href="{% url 'contact' %}">संपर्क करा</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Details -->
+                <div class="footer-contact">
+                    <h4>संपर्क</h4>
+                    <p><i class="fas fa-phone-alt"></i> 1800-123-4567 (मोफत)</p>
+                    <p><i class="fas fa-envelope"></i> support@ShetkariManch.in</p>
+                    <p><i class="fas fa-map-marker-alt"></i> पुणे, महाराष्ट्र — 411001</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom">
+        <div class="section-container">
+            <p>
+                © 2026 समर्थ शेतकरी मंच. सर्व हक्क राखीव. |
+                Helpline: 1300-123-4567 |
+                support@ShetkariManch.in
+            </p>
+        </div>
+    </div>
+</footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        document.getElementById('hamburger').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('open');
+        });
+
+        document.querySelectorAll('.nav-item').forEach(link => {
+            link.addEventListener('click', function () {
+                document.querySelectorAll('.nav-item').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) e.target.classList.add('visible');
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.service-card, .content-col, .testi-card')
+            .forEach(el => observer.observe(el));
+
+        function togglePassword() {
+            var x = document.getElementById("password");
+            x.type = x.type === "password" ? "text" : "password";
+        }
+    </script>
+</body>
+
+
+
+
+</html>

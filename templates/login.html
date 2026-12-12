@@ -1,0 +1,208 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>लॉगिन | समर्थ शेतकरी मंच</title>
+    <meta name="description" content="आपल्या खात्यात लॉगिन करा आणि आपल्या शेतीचे व्यवस्थापन करा." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="{% static 'index.css' %}">
+    <style>
+        .login-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f4f9f5 0%, #e8f8ee 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .login-card {
+            background: #fff;
+            max-width: 450px;
+            width: 100%;
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            border: 1px solid #eee;
+            text-align: center;
+        }
+
+        .login-logo {
+            font-size: 50px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--green), var(--green-mid));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .login-card h2 {
+            font-size: 26px;
+            color: var(--green);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .login-card p {
+            font-size: 14px;
+            color: #7a9a80;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a6550;
+            margin-bottom: 8px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .input-wrap input {
+            width: 100%;
+            padding: 14px 14px 14px 45px;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-wrap input:focus {
+            border-color: var(--green);
+            background: #fdfdfd;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--green);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #145a27;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(13, 92, 40, 0.2);
+        }
+
+        .reg-link {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #666;
+            padding-top: 25px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .reg-link a {
+            color: var(--green);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .reg-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-page">
+        <div class="login-card">
+            <div class="login-logo">
+                <i class="fas fa-tractor"></i>
+            </div>
+            <h2>आपले स्वागत आहे!</h2>
+            <p>आपल्या खात्यात लॉगिन करा.</p>
+
+            {% if messages %}
+            {% for message in messages %}
+            <div
+                style="background: #fee2e2; color: #dc2626; padding: 12px; border-radius: 10px; font-size: 13px; margin-bottom: 20px; text-align: left; border-left: 4px solid #dc2626;">
+                <i class="fas fa-exclamation-circle" style="margin-right: 8px;"></i> {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="username">मोबाईल नंबर (युझरनेम)</label>
+                    <div class="input-wrap">
+                        <i class="fas fa-mobile-alt"></i>
+                        <input type="text" id="username" name="username" placeholder="तुमचा नंबर लिहा..." required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">पासवर्ड</label>
+                    <div class="input-wrap">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="तुमचा पासवर्ड लिहा..."
+                            required>
+                    </div>
+                </div>
+
+                <div style="text-align: right; margin-bottom: 20px;">
+                    <a href="#" style="font-size: 13px; color: #999; text-decoration: none;">पासवर्ड विसरलात?</a>
+                </div>
+
+                <button type="submit" class="login-btn">लॉगिन करा <i class="fas fa-sign-in-alt"></i></button>
+
+                <div class="reg-link">
+                    नवीन युझर आहात? <a href="{% url 'register' %}">नोंदणी करा</a>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="{% url 'Home' %}"
+                        style="font-size: 13px; color: var(--text-muted); text-decoration: none;">
+                        <i class="fas fa-arrow-left"></i> होम पेजवर परत जा
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,290 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>नवीन नोंदणी | समर्थ शेतकरी मंच</title>
+    <meta name="description" content="समर्थ शेतकरी मंचमध्ये सामील व्हा आणि आधुनिक शेतीचे फायदे मिळवा." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="{% static 'index.css' %}">
+    <style>
+        .register-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f8ee 0%, #d1f2dc 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .reg-container {
+            background: #fff;
+            max-width: 900px;
+            width: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .reg-left {
+            background: linear-gradient(rgba(26, 122, 62, 0.85), rgba(26, 122, 62, 0.85)), url('https://images.unsplash.com/photo-1595053826286-2e59efd9ff18?auto=format&fit=crop&q=80&w=1600') center/cover;
+            padding: 50px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .reg-left h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .reg-left p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .benefit-list {
+            list-style: none;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .benefit-item i {
+            color: var(--yellow);
+            font-size: 18px;
+        }
+
+        .reg-right {
+            padding: 50px;
+            background: #fff;
+        }
+
+        .reg-right h2 {
+            font-size: 26px;
+            color: var(--green);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .reg-right p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a6550;
+            margin-bottom: 8px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .input-wrap input {
+            width: 100%;
+            padding: 12px 12px 12px 45px;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-wrap input:focus {
+            border-color: var(--green);
+            background: #fdfdfd;
+        }
+
+        .reg-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--green);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .reg-btn:hover {
+            background: #145a27;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(13, 92, 40, 0.2);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .login-link a {
+            color: var(--green);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .reg-container {
+                grid-template-columns: 1fr;
+            }
+
+            .reg-left {
+                display: none;
+            }
+
+            .reg-right {
+                padding: 40px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-page">
+        <div class="reg-container">
+            <!-- Left Side: Welcome Info -->
+            <div class="reg-left">
+                <h1>शेतकरी मित्रांनो, <br>आजच सामील व्हा!</h1>
+                <p>समर्थ शेतकरी मंचमध्ये आपले स्वागत आहे. आधुनिक शेतीची साथ आणि समृद्धीचा हात मिळवण्यासाठी आजच नोंदणी
+                    करा.</p>
+
+                <div class="benefit-list">
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>तज्ञ मार्गदर्शकांकडून मोफत सल्ला</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>सर्व सरकारी योजनांची सविस्तर माहिती</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>कुशल कामगारांची उपलब्धता</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>नजीकच्या बाजारभावाचे अपडेट्स</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Registration Form -->
+            <div class="reg-right">
+                <h2>नवीन नोंदणी</h2>
+                <p>तुमचे खाते तयार करण्यासाठी खालील माहिती भरा.</p>
+
+                <!-- Show Messages from Django -->
+                {% if messages %}
+                {% for message in messages %}
+                <div
+                    style="background: #fee2e2; color: #dc2626; padding: 12px; border-radius: 10px; font-size: 13px; margin-bottom: 20px; border-left: 4px solid #dc2626;">
+                    <i class="fas fa-exclamation-circle" style="margin-right: 8px;"></i> {{ message }}
+                </div>
+                {% endfor %}
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="username">युझरनेम (मोबाईल नंबर)</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-mobile-alt"></i>
+                            <input type="text" id="username" name="username" placeholder="उदा. 9822******" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">ईमेल पत्ता</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="email" name="email" placeholder="तुमचा ईमेल लिहा..." required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">पासवर्ड निवडा</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" name="password" placeholder="किमान ८ अक्षरे..."
+                                required>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 11px; color: #999; margin-bottom: 20px;">
+                        "नोंदणी करा" वर क्लिक करून आपण आमच्या <a href="#" style="color: var(--green);">अटी व
+                            शर्तीं</a>शी सहमत आहात.
+                    </p>
+
+                    <button type="submit" class="reg-btn">नोंदणी करा <i class="fas fa-user-plus"></i></button>
+
+                    <div class="login-link">
+                        आधीच खाते आहे? <a href="{% url 'login' %}">लॉगिन करा</a>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 20px;">
+                        <a href="{% url 'Home' %}"
+                            style="font-size: 13px; color: var(--text-muted); text-decoration: none;">
+                            <i class="fas fa-arrow-left"></i> होम पेजवर परत जा
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

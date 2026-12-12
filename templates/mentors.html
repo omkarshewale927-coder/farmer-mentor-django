@@ -1,0 +1,47 @@
+{% block content %}
+
+<section class="container mt-5">
+    <h2 class="fw-bold text-success mb-4">👨‍🌾 कृषी मार्गदर्शक</h2>
+
+    <div class="row">
+        {% for mentor in mentors %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0 mentor-card">
+                <div class="card-body text-center">
+
+                    <div class="mentor-avatar mb-3">
+                        👨‍🌾
+                    </div>
+
+                    <h5 class="fw-bold">{{ mentor.name }}</h5>
+                    <p class="text-muted">{{ mentor.expertise }}</p>
+
+                    <span class="badge 
+                        {% if mentor.mode == 'Online' %}
+                            bg-success
+                        {% else %}
+                            bg-warning text-dark
+                        {% endif %}">
+                        {{ mentor.mode }}
+                    </span>
+
+                    <p class="mt-2">📍 {{ mentor.district }}</p>
+
+                    <form method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="mentor_id" value="{{ mentor.id }}">
+                        <button class="btn btn-success w-100 mt-3">
+                            बुक करा →
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No mentors available.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}
